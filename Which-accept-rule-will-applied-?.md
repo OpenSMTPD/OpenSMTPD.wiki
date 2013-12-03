@@ -1,6 +1,6 @@
 If you read thoroughly `man smtpd.conf` you can understand than the rule matching criteria never include looking up in local user tables.
 
-That means that `from, senders, for, recipient` are the only information used for matching a rule. The first one to match is the winner, the others will never get a try.
+That means that `tagged, from, senders, for, recipient` are the only information used for matching a rule. The first one to match is the winner, the others will never get a try.
 
 Beware that no `from` in a rule, means `from local`. 
 
