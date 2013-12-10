@@ -1,16 +1,23 @@
-If you read thoroughly `man smtpd.conf` you can understand than the rule matching criteria never include looking up in local user tables.
+Accepting a mail is a two phases process. First selecting which rule apply, second, after that rule, accepts or rejects the mail.
 
-That means that `tagged, from, senders, for, recipient` are the only information used for matching a rule. The first one to match is the winner, the others will never get a try.
+Accept rules are selected by trying from the top to the bottom until the first one which matches.
 
-Beware that no `from` in a rule, means `from local`. 
+Match or not match decisions are made only after informations obtained from the smtp session, never on looking up in any _alias_, _virtual_, _getpwnam_() or _userbase_.
 
-This first rule matched will trigger looking up in local users databases.
-If the rule fails at this look-up, the message is rejected, no other rule get a chance to find out the user in its tables.
+That means that `tagged, from, senders, for, recipient` are the only informations used for matching a rule. 
+(Beware that no `from` in a rule, means `from local`)
 
-Looking up for user follows this order:
+Once a rule match, if the looking up in _alias_, _virtual_, _getpwnam_() or _userbase_ fails, the message obtains a definitive 
 
--1- In ALIAS **or** VIRTUAL if any, recursively until not found 
+smtp-in: Failed command on session 1d63401d0a496b5c: "RCPT TO:<user@domain.org>" => 550 Invalid recipient
 
--2- In `getpwnam()` **or** `userbase` if any
+To make it very clear, would have any rule written **after** accepted mail, it would be rejected altogether.
 
-Debugging: `smtpd -dv -T lookup`
+So you have to take care of the order the rules ! 
+
+After selecting a rule, a look up in made in _alias_ or _virtual_, if any. If successful, a new rule matching search is started from the beginning of the accept rules using the new dest obtained from this looking up.
+If this looking fails, it depends. In case of an alias table the process goes on, in case of virtual table the mail is rejected. 
+
+After this looking the dest is searched first with _getpwnam_() the second in _userbase_, if any.
+
+**Debugging**: `smtpd -dv -T lookup` and `smtpctl trace rules`
