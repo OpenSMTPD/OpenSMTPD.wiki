@@ -15,9 +15,9 @@ To make it very clear, would have any rule written **after** accepted mail, it w
 
 So you have to take care of the order the rules ! 
 
-After selecting a rule, a look up in made in _alias_ or _virtual_, if any. If successful, a new rule matching search is started from the beginning of the accept rules using the new dest obtained from this looking up.
+After selecting a rule, a recursive look up in made in _alias_ or _virtual_, if any. If successful, processing goes on if the result is only a username but if the result has a @domain, a new rule matching search is started from the beginning of the accept rules using the new dest obtained from this looking up.
 If this looking fails, it depends. In case of an _alias_ table the process goes on, in case of _virtual_ table the mail is rejected. 
 
 After this looking the dest is searched first with _getpwnam_() the second in _userbase_, if any.
 
-**Debugging**: `smtpd -dv -T lookup` and `smtpctl trace rules`
+**Debugging**: `smtpd -d -T lookup` and, on another terminal `smtpctl trace rules`
