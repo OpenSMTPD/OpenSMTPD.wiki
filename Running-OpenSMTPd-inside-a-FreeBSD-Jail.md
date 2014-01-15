@@ -1,13 +1,13 @@
 # FreeBSD Jails
-FreeBSD is capable of running processes or (nearly) whole systems inside jails. A jail is a very lightweight kind of virtualization (something like a very advanced chroot). By sharing the same kernel with the host-system it hat a very small footprint. For security reasons jails can have an own network-stack each.
+FreeBSD is capable of running processes or (nearly) whole systems inside jails. A jail is a very lightweight kind of virtualization (something like a very advanced chroot). By sharing the same kernel with the host-system it has a very small footprint. For security reasons jails can have an own network-stack each.
 
 # Problems running OpenSMTPd inside a FreeBSD-Jail
-If using the loopback IP 127.0.0.1 inside a jail, the kernel intercepts those calls and redirects them to the IP associated to the IP during jail-creation.
+If using the loopback IP 127.0.0.1 inside a jail, the kernel intercepts those calls and redirects them to the IP associated to the jail during jail-creation.
 
 ## Listening on IP 127.0.0.1
-You can not listen on IP 127.0.0.1 inside a jail. OpenSMTPd can not be started and throws a fatal error.
+You can not listen on IP 127.0.0.1 inside a jail. If you however try OpenSMTPd can not be started and throws a fatal error.
 
-To bypass this problem you should use the IP 0.0.0.0 inside the jail.
+To bypass this problem you should use the IP 0.0.0.0 inside the jail to listen on.
 
 ## Using 127.0.0.1 as source IP for outgoing mails
 You could want to tag spam by looping your mail through a local mail-proxy. This proxy might, for security-reasons, reject mails coming from an other source IP as 127.0.0.1. 
