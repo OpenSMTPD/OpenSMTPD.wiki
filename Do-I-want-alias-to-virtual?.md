@@ -9,6 +9,6 @@ Note that the alias doesn't reject the mail if no alias is found. It merely pres
 virtual, on the other hand, works like this:
 
 1. A mail arrives to foo@example.com
-2. smtpd goes through your aliases and sees whether there are any matching aliases for foo@example.com. If there is a matching alias, it replies with "550 Invalid recipient".
+2. smtpd goes through your virtual aliases and sees whether there are any matching one for foo@example.com. If there is no matching virtual alias, it replies with "550 Invalid recipient".
 
 In this way, virtual is meant to be a complete list of accepted users. alias is given a list that doesn't necessarily need to have an entry for all users.
