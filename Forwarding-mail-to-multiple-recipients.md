@@ -1,4 +1,4 @@
-Let’s say that you want to make a very simple mailing-list. For example, all e-mails send to `admins@lists.grid.org` (or postmaster) should be forwarded to `kevin.flynn@encom.com` **and** `alan.bradley@encom.com` using relay server `relay.encom.com`.
+Let’s say that you want to make a very simple mailing-list. For example, all emails send to `admins@lists.grid.org` (or postmaster) should be forwarded to `kevin.flynn@encom.com` **and** `alan.bradley@encom.com` using relay server `relay.encom.com`.
 
 _/etc/opensmtpd/smtpd.conf:_
 ````conf
