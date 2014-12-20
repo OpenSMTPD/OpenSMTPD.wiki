@@ -7,6 +7,7 @@ You can use OpenSMTPD as a relay server ([MSA](https://en.wikipedia.org/wiki/Mai
 One possible way to achieve this in OpenSMTPD:
 
 ````conf
+# Discard emails for no-reply@example.org.
 accept from any \
     for domain "example.org" recipient "no-reply@*" \
     virtual { "no-reply" = "nobody" } \
