@@ -6,6 +6,7 @@
 - [How to deploy a personal email server](https://rodolphe.breard.tf/en/article/how-to-deploy-a-personal-email-server/)
 - [Assorted OpenSMTPD articles at simonh.uk](https://simonh.uk/tags/opensmtpd/index.html)
 - [Assorted OpenSMTPD articles at tumfatig.net](https://www.tumfatig.net/tags/opensmtpd/)
+- [Disposable Temporary Email Adresses with OpenSMTPD on Linux](https://www.blunix.com/blog/generating-unlimited-disposable-temporary-email-opensmtpd.html)
 
 
 ## French
