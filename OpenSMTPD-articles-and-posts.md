@@ -7,7 +7,7 @@
 - [Assorted OpenSMTPD articles at simonh.uk](https://simonh.uk/tags/opensmtpd/index.html)
 - [Assorted OpenSMTPD articles at tumfatig.net](https://www.tumfatig.net/tags/opensmtpd/)
 - [Disposable Temporary Email Adresses with OpenSMTPD on Linux](https://www.blunix.com/blog/generating-unlimited-disposable-temporary-email-opensmtpd.html)
-
+- [OpenSMTPD config](https://satanist.bureaucracy.de/smtpd/complex.html)
 
 ## French
 - [Mettre en place un serveur mail perso](https://rodolphe.breard.tf/article/mettre-en-place-un-serveur-mail-perso/)
